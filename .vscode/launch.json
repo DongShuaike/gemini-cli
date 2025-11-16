@@ -1,101 +1,130 @@
 {
-  // Use IntelliSense to learn about possible attributes.
-  // Hover to view descriptions of existing attributes.
-  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Debug Gemini CLI (via start.js)",
       "type": "node",
       "request": "launch",
-      "name": "Build & Launch CLI",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "build-and-start"],
-      "skipFiles": ["<node_internals>/**"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["${workspaceFolder}/scripts/start.js"],
+      "args": [],
       "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
       "env": {
-        "GEMINI_SANDBOX": "false"
-      }
+        "DEBUG": "1",
+        "NODE_ENV": "development",
+        "GEMINI_CLI_NO_RELAUNCH": "true",
+        "https_proxy": "http://127.0.0.1:7890",
+        "http_proxy": "http://127.0.0.1:7890",
+        "HTTPS_PROXY": "http://127.0.0.1:7890",
+        "HTTP_PROXY": "http://127.0.0.1:7890",
+        "all_proxy": "socks5://127.0.0.1:7890"
+      },
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "stopOnEntry": false,
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     },
     {
-      "name": "Launch Companion VS Code Extension",
-      "type": "extensionHost",
+      "name": "Debug Gemini CLI (stop at entry)",
+      "type": "node",
       "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["${workspaceFolder}/scripts/start.js"],
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "DEBUG": "1",
+        "NODE_ENV": "development",
+        "GEMINI_CLI_NO_RELAUNCH": "true",
+        "https_proxy": "http://127.0.0.1:7890",
+        "http_proxy": "http://127.0.0.1:7890",
+        "HTTPS_PROXY": "http://127.0.0.1:7890",
+        "HTTP_PROXY": "http://127.0.0.1:7890",
+        "all_proxy": "socks5://127.0.0.1:7890"
+      },
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "stopOnEntry": true,
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
+    },
+    {
+      "name": "Debug Gemini CLI (direct)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--inspect-brk"],
+      "program": "${workspaceFolder}/packages/cli/dist/index.js",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "development",
+        "DEV": "true"
+      },
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "preLaunchTask": "npm: build"
+    },
+    {
+      "name": "Debug Gemini CLI with Arguments",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["${workspaceFolder}/scripts/start.js"],
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}/packages/vscode-ide-companion"
-      ],
-      "outFiles": [
-        "${workspaceFolder}/packages/vscode-ide-companion/dist/**/*.js"
-      ],
-      "preLaunchTask": "npm: build: vscode-ide-companion"
-    },
-    {
-      "name": "Attach",
-      "port": 9229,
-      "request": "attach",
-      "skipFiles": ["<node_internals>/**"],
-      "type": "node",
-      // fix source mapping when debugging in sandbox using global installation
-      // note this does not interfere when remoteRoot is also ${workspaceFolder}/packages
-      "remoteRoot": "/usr/local/share/npm-global/lib/node_modules/@gemini-cli",
-      "localRoot": "${workspaceFolder}/packages"
-    },
-    {
-      "type": "node",
-      "request": "launch",
-      "name": "Launch Program",
-      "skipFiles": ["<node_internals>/**"],
-      "program": "${file}",
-      "outFiles": ["${workspaceFolder}/**/*.js"]
-    },
-    {
-      "type": "node",
-      "request": "launch",
-      "name": "Debug Test File",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "test",
-        "-w",
-        "packages",
-        "--",
-        "--inspect-brk=9229",
-        "--no-file-parallelism",
-        "${input:testFile}"
+        // 在这里添加你想要传递的命令行参数
+        // 例如: "--help", "你的提示词", 等等
       ],
       "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"]
-    },
-    {
-      "name": "Debug Integration Test File",
-      "type": "node",
-      "request": "launch",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": [
-        "vitest",
-        "run",
-        "--root",
-        "./integration-tests",
-        "--inspect-brk=9229",
-        "${file}"
-      ],
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"],
       "env": {
-        "GEMINI_SANDBOX": "false"
-      }
-    }
-  ],
-  "inputs": [
+        "DEBUG": "1",
+        "NODE_ENV": "development",
+        "GEMINI_CLI_NO_RELAUNCH": "true",
+        "https_proxy": "http://127.0.0.1:7890",
+        "http_proxy": "http://127.0.0.1:7890",
+        "HTTPS_PROXY": "http://127.0.0.1:7890",
+        "HTTP_PROXY": "http://127.0.0.1:7890",
+        "all_proxy": "socks5://127.0.0.1:7890"
+      },
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
+    },
     {
-      "id": "testFile",
-      "type": "promptString",
-      "description": "Enter the path to the test file (e.g., ${workspaceFolder}/packages/cli/src/ui/components/LoadingIndicator.test.tsx)",
-      "default": "${workspaceFolder}/packages/cli/src/ui/components/LoadingIndicator.test.tsx"
+      "name": "Debug Integration Tests",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "test:integration:sandbox:none"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "DEBUG": "1",
+        "GEMINI_SANDBOX": "false"
+      },
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true
     }
   ]
 }
